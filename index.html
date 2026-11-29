@@ -1812,6 +1812,150 @@
 	</style>
 
 	<body>
+
+	
+<div class="fieldBody">
+    <h1 style="color: blueviolet;">BAT SYMBOL</h1>
+
+    <canvas id="field"></canvas>
+
+    <script>
+        let CcanvasC = document.getElementById('field');
+        let CctxC = CcanvasC.getContext('2d');
+
+        CcanvasC.width = 800;
+        CcanvasC.height = 600;
+
+        let CmouseXC = CcanvasC.width / 2;
+        let CmouseYC = CcanvasC.height / 2;
+
+        // Load bat image
+        let CbatImageC = new Image();
+
+        CbatImageC.src = '/Portfolio-Site/package-images/bat.png';
+
+        // Bat image dimensions
+        let CbatWidthC = 200;
+        let CbatHeightC = 160;
+
+        // Circular image radius
+        let CcircleRadiusC = 100;
+
+        // Rotation angle
+        let CrotationC = -45;
+
+        // Track mouse movement
+        CcanvasC.addEventListener('mousemove', (e) => {
+
+            let CrectC = CcanvasC.getBoundingClientRect();
+
+            CmouseXC = (e.clientX - CrectC.left) *
+                (CcanvasC.width / CrectC.width);
+
+            CmouseYC = (e.clientY - CrectC.top) *
+                (CcanvasC.height / CrectC.height);
+
+        });
+
+        function drawField() {
+
+            CctxC.clearRect(
+                0,
+                0,
+                CcanvasC.width,
+                CcanvasC.height
+            );
+
+            // Draw circular bat image
+            if (CbatImageC.complete && CbatImageC.naturalWidth > 0) {
+
+                // Save canvas settings
+                CctxC.save();
+
+                // Move origin to mouse position
+                CctxC.translate(CmouseXC, CmouseYC);
+
+                // Rotate image
+                CctxC.rotate(CrotationC * Math.PI / 180);
+
+                // Create circular clipping boundary
+                CctxC.beginPath();
+
+                CctxC.arc(
+                    0,
+                    0,
+                    CcircleRadiusC,
+                    0,
+                    Math.PI * 2
+                );
+
+                CctxC.clip();
+
+                // Draw image inside circle
+                CctxC.drawImage(
+                    CbatImageC,
+                    -CcircleRadiusC,
+                    -CcircleRadiusC,
+                    CcircleRadiusC * 2,
+                    CcircleRadiusC * 2
+                );
+
+                // Restore clipping and rotation
+                CctxC.restore();
+
+                // Draw circular border
+                CctxC.save();
+
+                CctxC.translate(CmouseXC, CmouseYC);
+
+                CctxC.rotate(CrotationC * Math.PI / 180);
+
+                CctxC.beginPath();
+
+                CctxC.arc(
+                    0,
+                    0,
+                    CcircleRadiusC,
+                    0,
+                    Math.PI * 2
+                );
+
+                CctxC.strokeStyle = 'red';
+                CctxC.lineWidth = 5;
+
+                CctxC.stroke();
+
+                CctxC.restore();
+
+            }
+
+            // Continue animation
+            requestAnimationFrame(drawField);
+        }
+
+        // Start animation
+        drawField();
+
+    </script>
+</div>
+
+<style>
+    .fieldBody {
+        width: 100%;
+        background: black;
+    }
+
+    #field {
+        display: block;
+        width: 100%;
+        height: 600px;
+        background: black;
+    }
+</style>
+
+
+		
+
 		<div class="particlesBody">
 			<script>
 				document.addEventListener('mousemove',function(e){
@@ -1833,7 +1977,7 @@
 					body.appendChild(particles);
 					
 					setTimeout(function(){
-						particles.add()
+						// particles.add()
 					},2000)
 				});
 
