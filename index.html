@@ -1762,199 +1762,197 @@
 	<style>
 
 
-	#legend{
-		display:flex;
-		flex-wrap:wrap;
-		gap:15px;
-		margin-bottom:20px;
-		padding:10px;
-	}
+		#legend{
+			display:flex;
+			flex-wrap:wrap;
+			gap:15px;
+			margin-bottom:20px;
+			padding:10px;
+		}
 
-	.legend-item{
-		display:flex;
-		align-items:center;
-		gap:8px;
-		padding:4px 8px;
-	}
+		.legend-item{
+			display:flex;
+			align-items:center;
+			gap:8px;
+			padding:4px 8px;
+		}
 
-	.legend-color{
-		width:18px;
-		height:18px;
-		border-radius:50%;
-		border:1px solid #ccc;
-	}
+		.legend-color{
+			width:18px;
+			height:18px;
+			border-radius:50%;
+			border:1px solid #ccc;
+		}
 
-	text{
-		font-size:11px;
-		text-anchor:middle;
-		pointer-events:none;
-		font-weight:bold;
-	}
+		text{
+			font-size:11px;
+			text-anchor:middle;
+			pointer-events:none;
+			font-weight:bold;
+		}
 
-	circle{
-		stroke:#fff;
-		stroke-width:2px;
-		transition:all .2s;
-	}
+		circle{
+			stroke:#fff;
+			stroke-width:2px;
+			transition:all .2s;
+		}
 
-	.tooltip{
-		position:absolute;
-		background:white;
-		border:1px solid #ccc;
-		border-radius:8px;
-		padding:10px;
-		font-size:13px;
-		opacity:0;
-		pointer-events:none;
-		box-shadow:0 3px 12px rgba(0,0,0,0.2);
-	}
+		.tooltip{
+			position:absolute;
+			background:white;
+			border:1px solid #ccc;
+			border-radius:8px;
+			padding:10px;
+			font-size:13px;
+			opacity:0;
+			pointer-events:none;
+			box-shadow:0 3px 12px rgba(0,0,0,0.2);
+		}
 
 	</style>
 
 	<body>
 
 	
-<div class="fieldBody">
-    <h1 style="color: red; border: 10px solid blue;">BAT SYMBOL</h1>
+		<div class="fieldBody">
+			<h1 style="color: red; border: 10px solid blue;">BAT SYMBOL</h1>
 
-    <canvas id="field"></canvas>
+			<canvas id="field"></canvas>
 
-    <script>
-        let CcanvasC = document.getElementById('field');
-        let CctxC = CcanvasC.getContext('2d');
+			<script>
+				let CcanvasC = document.getElementById('field');
+				let CctxC = CcanvasC.getContext('2d');
 
-        CcanvasC.width = 800;
-        CcanvasC.height = 600;
+				CcanvasC.width = 800;
+				CcanvasC.height = 600;
 
-        let CmouseXC = CcanvasC.width / 2;
-        let CmouseYC = CcanvasC.height / 2;
+				let CmouseXC = CcanvasC.width / 2;
+				let CmouseYC = CcanvasC.height / 2;
 
-        // Load bat image
-        let CbatImageC = new Image();
+				// Load bat image
+				let CbatImageC = new Image();
 
-        CbatImageC.src = '/Portfolio-Site/package-images/bat.png';
+				CbatImageC.src = '/Portfolio-Site/package-images/bat.png';
 
-        // Bat image dimensions
-        let CbatWidthC = 200;
-        let CbatHeightC = 160;
+				// Bat image dimensions
+				let CbatWidthC = 200;
+				let CbatHeightC = 160;
 
-        // Circular image radius
-        let CcircleRadiusC = 100;
+				// Circular image radius
+				let CcircleRadiusC = 100;
 
-        // Rotation angle
-        let CrotationC = -45;
+				// Rotation angle
+				let CrotationC = -45;
 
-        // Track mouse movement
-        CcanvasC.addEventListener('mousemove', (e) => {
+				// Track mouse movement
+				CcanvasC.addEventListener('mousemove', (e) => {
 
-            let CrectC = CcanvasC.getBoundingClientRect();
+					let CrectC = CcanvasC.getBoundingClientRect();
 
-            CmouseXC = (e.clientX - CrectC.left) *
-                (CcanvasC.width / CrectC.width);
+					CmouseXC = (e.clientX - CrectC.left) *
+						(CcanvasC.width / CrectC.width);
 
-            CmouseYC = (e.clientY - CrectC.top) *
-                (CcanvasC.height / CrectC.height);
+					CmouseYC = (e.clientY - CrectC.top) *
+						(CcanvasC.height / CrectC.height);
 
-        });
+				});
 
-        function drawField() {
+				function drawField() {
 
-            CctxC.clearRect(
-                0,
-                0,
-                CcanvasC.width,
-                CcanvasC.height
-            );
+					CctxC.clearRect(
+						0,
+						0,
+						CcanvasC.width,
+						CcanvasC.height
+					);
 
-            // Draw circular bat image
-            if (CbatImageC.complete && CbatImageC.naturalWidth > 0) {
+					// Draw circular bat image
+					if (CbatImageC.complete && CbatImageC.naturalWidth > 0) {
 
-                // Save canvas settings
-                CctxC.save();
+						// Save canvas settings
+						CctxC.save();
 
-                // Move origin to mouse position
-                CctxC.translate(CmouseXC, CmouseYC);
+						// Move origin to mouse position
+						CctxC.translate(CmouseXC, CmouseYC);
 
-                // Rotate image
-                CctxC.rotate(CrotationC * Math.PI / 180);
+						// Rotate image
+						CctxC.rotate(CrotationC * Math.PI / 180);
 
-                // Create circular clipping boundary
-                CctxC.beginPath();
+						// Create circular clipping boundary
+						CctxC.beginPath();
 
-                CctxC.arc(
-                    0,
-                    0,
-                    CcircleRadiusC,
-                    0,
-                    Math.PI * 2
-                );
+						CctxC.arc(
+							0,
+							0,
+							CcircleRadiusC,
+							0,
+							Math.PI * 2
+						);
 
-                CctxC.clip();
+						CctxC.clip();
 
-                // Draw image inside circle
-                CctxC.drawImage(
-                    CbatImageC,
-                    -CcircleRadiusC,
-                    -CcircleRadiusC,
-                    CcircleRadiusC * 2,
-                    CcircleRadiusC * 2
-                );
+						// Draw image inside circle
+						CctxC.drawImage(
+							CbatImageC,
+							-CcircleRadiusC,
+							-CcircleRadiusC,
+							CcircleRadiusC * 2,
+							CcircleRadiusC * 2
+						);
 
-                // Restore clipping and rotation
-                CctxC.restore();
+						// Restore clipping and rotation
+						CctxC.restore();
 
-                // Draw circular border
-                CctxC.save();
+						// Draw circular border
+						CctxC.save();
 
-                CctxC.translate(CmouseXC, CmouseYC);
+						CctxC.translate(CmouseXC, CmouseYC);
 
-                CctxC.rotate(CrotationC * Math.PI / 180);
+						CctxC.rotate(CrotationC * Math.PI / 180);
 
-                CctxC.beginPath();
+						CctxC.beginPath();
 
-                CctxC.arc(
-                    0,
-                    0,
-                    CcircleRadiusC,
-                    0,
-                    Math.PI * 2
-                );
+						CctxC.arc(
+							0,
+							0,
+							CcircleRadiusC,
+							0,
+							Math.PI * 2
+						);
 
-                CctxC.strokeStyle = 'darkblue';
-                CctxC.lineWidth = 20;
+						CctxC.strokeStyle = 'darkblue';
+						CctxC.lineWidth = 20;
 
-                CctxC.stroke();
+						CctxC.stroke();
 
-                CctxC.restore();
+						CctxC.restore();
 
-            }
+					}
 
-            // Continue animation
-            requestAnimationFrame(drawField);
-        }
+					// Continue animation
+					requestAnimationFrame(drawField);
+				}
 
-        // Start animation
-        drawField();
+				// Start animation
+				drawField();
 
-    </script>
-</div>
+			</script>
+		</div>
 
-<style>
-    .fieldBody {
-        width: 100%;
-        background: black;
-    }
+		<style>
+			.fieldBody {
+				width: 100%;
+				background: black;
+			}
 
-    #field {
-        display: block;
-        width: 100%;
-        height: 600px;
-        background: black;
-    }
-</style>
+			#field {
+				display: block;
+				width: 100%;
+				height: 600px;
+				background: black;
+			}
+		</style>
 
-
-		
 
 		<div class="particlesBody">
 			<script>
