@@ -413,6 +413,8 @@
 
 	</div>
 
+
+
 	<div class="onepiece">
 		<section><h1 style="color: red; background-color: white; align-items: center; display: flex; justify-content: center; height:30%;">My One Piece</h1></section>
 		<script>
@@ -657,6 +659,90 @@
 	</div>
 
 	
+	<div class="raftelIslandSecretTreasureMapBody">
+
+		
+		<section class="sec"></section>
+
+		<style>
+			.raftelIslandSecretTreasureMapBody {
+				width: 50%;
+				position: relative;
+				overflow: hidden;
+			}
+
+			.raftelIslandSecretTreasureMapBody .sec {
+				position: relative;
+				background: #111;
+				min-height: 100vh;
+				overflow: hidden;
+			}
+
+			.raftelIslandSecretTreasureMapBody .sec .box {
+				position: absolute;
+				color: #0005;
+				width: 20px;
+				height: 20px;
+				background: #fff;
+				border-radius: 50%;
+				box-shadow: 0 0 10px #fff;
+				transition: transform 1s, opacity 1s;
+			}
+
+			.raftelIslandSecretTreasureMapBody .box.animate {
+				transform: scale(2) rotate(360deg);
+				opacity: 0.2;
+				background: gold;
+				box-shadow: 0 0 20px gold;
+			}
+
+		</style>
+
+		<script>
+
+			let Rboxes = [];
+
+			let Rsection = document.querySelector(
+				'.raftelIslandSecretTreasureMapBody .sec'
+			);
+
+			for (let i = 1; i <= 10; i++) {
+
+				let RsizeW = Math.random() * 10;
+
+				let Rbox = document.createElement('div');
+
+				Rbox.classList.add('box');
+
+				Rbox.innerHTML = '✦';
+
+				Rbox.style.left = Math.random() * 100 + '%';
+
+				Rbox.style.top = Math.random() * 100 + '%';
+
+				Rbox.style.fontSize = 10 + RsizeW + 'px';
+
+				Rsection.appendChild(Rbox);
+
+				Rboxes.push(Rbox);
+			}
+
+			function animateBox() {
+
+				let Rnum = Math.floor(
+					Math.random() * Rboxes.length
+				);
+
+				Rboxes[Rnum].classList.toggle('animate');
+
+			}
+
+			setInterval(animateBox, 12);
+
+		</script>
+
+	</div>
+
 	<div class="agenticBody" id="agenticBody">
 		<div class="container">
 			<a href="https://github.com/prakHr/AgenticAI/tree/main" target="_blank" class="btn">Agentic AI</a>
